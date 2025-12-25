@@ -1,0 +1,2741 @@
+/* ==========================================================
+   RESET DASAR & UMUM
+========================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+ 
+ 
+  html, body {
+    width: 100%;
+    overflow-x: hidden; /* ✅ cegah scroll horizontal */
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff;
+    color: #333;
+  }
+ 
+ 
+  /* ==========================================================
+     NAVBAR FLEXBOX
+  ========================================================== */
+    /* NAVBAR SELALU TAMPIL SAAT DISCROLL */
+  .navbar {
+    position: fixed;         /* Selalu menempel di atas layar */
+    top: 0;
+    left: 0;
+    width: 100%;             /* Pastikan lebarnya penuh */
+    z-index: 1000;           /* Supaya tidak tertutup elemen lain */
+    background-color: #a51c3d;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Tambah efek bayangan */
+  }
+  
+  .logo {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 1px;
+  }
+ 
+ 
+  .logo span {
+    color: #ffd1dc;
+  }
+ 
+ 
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+  }
+ 
+ 
+  .navbar ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    font-size: 1em;
+    position: relative;
+    transition: 0.3s ease;
+  }
+ 
+ 
+  .navbar ul li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: #ffd1dc;
+    transition: width 0.3s;
+  }
+ 
+ 
+  .navbar ul li a:hover::after,
+  .navbar ul li a.active::after {
+    width: 100%;
+  }
+
+  
+ 
+ 
+  @media (max-width: 768px) {
+    .navbar {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 10px 5%;
+    }
+ 
+ 
+    .navbar ul {
+      flex-direction: column;
+      width: 100%;
+      gap: 10px;
+      margin-top: 10px;
+    }
+ 
+ 
+    .navbar ul li a {
+      display: block;
+      width: 100%;
+      padding: 8px 0;
+    }
+  }
+ 
+ /* ==========================================================
+   HERO SECTION (mode terang)
+========================================================== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100vh;
+  background: url('gambar/UKMCENTER.jpg') no-repeat center center;
+  background-size: cover;
+  color: white;
+  padding-right: 8%;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 40%;
+  text-align: left;
+}
+
+.hero-text h1 {
+  font-size: 2.6em;
+  margin-bottom: 15px;
+}
+
+.hero-text p {
+  font-size: 1.1em;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #a51c3d;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #c73b5c;
+}
+
+
+   /* ==========================================================
+     CONTENT BAWAH HOMEPAGE (JOIN)
+  ========================================================== */
+.why-join {
+  padding: 100px 10%;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+
+.section-subtitle {
+  color: #b11f40;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+
+.section-title {
+  font-size: 2.2em;
+  color: #222;
+  margin-bottom: 60px;
+  margin-top: 5px;
+}
+
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+
+.feature-box {
+  background: white;
+  border-radius: 15px;
+  padding: 40px 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.feature-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+
+.feature-box .icon {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+}
+
+
+.feature-box h3 {
+  color: #b11f40;
+  font-size: 1.3em;
+  margin-bottom: 10px;
+}
+
+
+.feature-box p {
+  color: #555;
+  line-height: 1.7;
+}
+
+
+ /* ==========================================================
+     SUARA MAHASISWA
+  ========================================================== */
+  .testimoni-section {
+    padding: 100px 8%;
+    background: #f9f9f9;
+  }
+ 
+  .testimoni-header {
+    text-align: left;
+    margin-bottom: 40px;
+  }
+ 
+  .testimoni-header h4 {
+    color: #b50033;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+  }
+ 
+  .testimoni-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #222;
+    margin-top: 10px;
+  }
+ 
+  /* SCROLL HORIZONTAL */
+  .testimoni-container {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 15px;
+  }
+ 
+  .testimoni-container::-webkit-scrollbar {
+    height: 10px;
+  }
+ 
+  .testimoni-container::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 5px;
+  }
+ 
+  .testimoni-container::-webkit-scrollbar-thumb:hover {
+    background: #b50033;
+  }
+ 
+  .testimoni-card {
+    flex: 0 0 320px; /* lebar tiap card */
+    min-width: 320px; /* biar fix pas scroll */
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+  }
+ 
+  .testimoni-card:hover {
+    transform: translateY(-5px);
+  }
+ 
+  .quote {
+    font-style: italic;
+    color: #444;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+ 
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+ 
+  .profile img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+ 
+  .profile .info h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #222;
+  }
+ 
+  .profile .info p {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    color: #777;
+  }
+ 
+/* ==========================================================
+   KATEGORI UKM (about.php)
+========================================================== */
+
+body.about-modern {
+  background: linear-gradient(
+    135deg,
+    #f4b1ae 0%,    /* soft pink muda */
+    #dec19e 40%,   /* krem lembut */
+    #f5c071 100%   /* pastel oranye */
+  );
+  padding-top: 100px;
+  transition: background 0.5s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Judul kategori */
+.kategori-title {
+  text-align: center;
+  font-size: 2.2em;
+  color: #a51c3d;
+  margin: 20px 0 30px;
+  font-weight: 600;
+}
+
+/* About Header Section */
+.about-header {
+  text-align: center;
+  padding: 40px 5% 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: 2.5em;
+  color: #a51c3d;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.page-subtitle {
+  font-size: 1.1em;
+  color: #555;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Dark mode untuk about header */
+body.dark-mode .page-title {
+  color: #f4b1ae;
+}
+
+body.dark-mode .page-subtitle {
+  color: #b0b0b0;
+}
+    
+/* ================= GRID 2x2 ================= */
+.card-container, .ukm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+  gap: 25px;
+  padding: 0 8% 80px;
+}
+
+/* Kartu UKM */
+.ukm-card {
+  position: relative;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek hover kartu */
+.ukm-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* Gambar kartu */
+.ukm-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+  border-radius: 25px 25px 0 0;
+}
+
+.card-text {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 15px 20px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: white;
+}
+
+.card-text h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.3em;
+}
+
+.card-text p {
+  font-size: 0.9em;
+  text-align: justify;
+  margin: 0;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+  .card-container, .ukm-grid {
+    grid-template-columns: 1fr; /* 1 kolom untuk tablet/mobil */
+    padding: 0 5% 50px;
+  }
+}
+
+.about-content {
+  padding: 20px 5% 50px 5%;
+}
+
+.about-content h1 {
+  font-size: 2em;
+  color: #a51c3d;
+  margin-bottom: 15px;
+}
+
+.about-content p {
+  font-size: 1em;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+/* Style untuk Join Section */
+  .join-section {
+    max-width: 1200px;
+    margin: 40px auto 80px;
+    padding: 50px 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(165, 28, 61, 0.15);
+  }
+
+  .join-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .join-header h2 {
+    font-size: 2.2em;
+    color: #a51c3d;
+    margin-bottom: 15px;
+    font-weight: 600;
+  }
+
+  .join-header p {
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Benefits Grid */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+  }
+
+  .benefit-item {
+    text-align: center;
+    padding: 25px 20px;
+    background: rgba(245, 192, 113, 0.1);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+  }
+
+  .benefit-item:hover {
+    transform: translateY(-8px);
+    background: rgba(245, 192, 113, 0.2);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+
+  .benefit-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #a51c3d 0%, #f5c071 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 5px 20px rgba(165, 28, 61, 0.3);
+  }
+
+  .benefit-icon i {
+    color: white;
+  }
+
+  .benefit-item h4 {
+    color: #a51c3d;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+    font-weight: 600;
+  }
+
+  .benefit-item p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 2px solid rgba(165, 28, 61, 0.2);
+  }
+
+  .cta-text {
+    font-size: 1.3rem;
+    color: #a51c3d;
+    margin-bottom: 25px;
+    font-weight: 600;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #a51c3d 0%, #f5c071 100%);
+    color: white;
+    padding: 18px 50px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(165, 28, 61, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(165, 28, 61, 0.5);
+  }
+
+  .cta-button i {
+    margin-right: 8px;
+  }
+
+  .cta-note {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #999;
+  }
+
+  /* Dark Mode Support */
+  body.dark-mode .join-section {
+    background: rgba(45, 45, 45, 0.95);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+  }
+
+  body.dark-mode .join-header h2,
+  body.dark-mode .benefit-item h4,
+  body.dark-mode .cta-text {
+    color: #f4b1ae;
+  }
+
+  body.dark-mode .join-header p,
+  body.dark-mode .benefit-item p {
+    color: #b0b0b0;
+  }
+
+  body.dark-mode .benefit-item {
+    background: rgba(165, 28, 61, 0.1);
+  }
+
+  body.dark-mode .benefit-item:hover {
+    background: rgba(165, 28, 61, 0.2);
+  }
+
+  body.dark-mode .cta-section {
+    border-top-color: rgba(244, 177, 174, 0.3);
+  }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .benefits-grid {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    .join-section {
+      margin: 40px 5%;
+      padding: 30px 20px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .join-header h2 {
+      font-size: 1.8em;
+    }
+
+    .join-header p {
+      font-size: 1rem;
+    }
+
+    .cta-button {
+      padding: 15px 40px;
+      font-size: 1rem;
+    }
+  }
+
+ 
+  /* ==========================================================
+     UKM LIST PAGE – Modern Carousel Style
+  ========================================================== */
+  
+  .hero-section {
+    background: linear-gradient(135deg, #8b1838 0%, #c85a54 50%, #e8a87c 100%);
+    padding: 60px 5% 80px;
+    padding-top: 120px; /* Tambahan spacing untuk navbar */
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 30px rgba(139, 24, 56, 0.3);
+    margin-top: 0;
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-title {
+    font-size: 2.5em;
+    color: white;
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .hero-subtitle {
+    font-size: 1.2em;
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  /* Stats Container */
+  .stats-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .stat-label {
+    font-size: 1em;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+  }
+
+  .stat-divider {
+    width: 2px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Filter Pills */
+  .filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 0 20px;
+  }
+
+  .filter-pill {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .filter-pill i {
+    margin-right: 8px;
+  }
+
+  .filter-pill:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .filter-pill.active {
+    background: white;
+    color: #a51c3d;
+    border-color: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Dark Mode */
+  body.dark-mode .hero-section {
+    background: linear-gradient(135deg, #6b1429 0%, #a04842 50%, #b8896a 100%);
+  }
+
+  body.dark-mode .hero-title,
+  body.dark-mode .hero-subtitle,
+  body.dark-mode .stat-number,
+  body.dark-mode .stat-label {
+    color: #f0f0f0;
+  }
+
+  body.dark-mode .filter-pill.active {
+    background: #f4b1ae;
+    color: #333;
+    border-color: #f4b1ae;
+  }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .hero-title {
+      font-size: 2em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1em;
+    }
+
+    .stats-container {
+      gap: 30px;
+    }
+
+    .stat-number {
+      font-size: 2em;
+    }
+
+    .stat-divider {
+      height: 40px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-section {
+      padding: 40px 5% 60px;
+    }
+
+    .hero-title {
+      font-size: 1.8em;
+    }
+
+    .hero-subtitle {
+      font-size: 1em;
+      margin-bottom: 30px;
+    }
+
+    .stats-container {
+      gap: 20px;
+    }
+
+    .stat-number {
+      font-size: 1.8em;
+    }
+
+    .stat-label {
+      font-size: 0.9em;
+    }
+
+    .stat-divider {
+      display: none;
+    }
+
+    .filter-pill {
+      padding: 10px 20px;
+      font-size: 0.9em;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .stats-container {
+      gap: 15px;
+    }
+
+    .filter-container {
+      gap: 10px;
+    }
+
+    .filter-pill {
+      padding: 8px 16px;
+      font-size: 0.85em;
+    }
+
+    .filter-pill i {
+      margin-right: 5px;
+    }
+  }
+ 
+  .ukm-category {
+    padding: 60px 10%;
+  }
+ 
+ 
+  .ukm-category h2 {
+    color: #a51c3d;
+    margin-bottom: 40px;
+    border-left: 5px solid #a51c3d;
+    padding-left: 10px;
+    font-size: 1.8em;
+  }
+ 
+ 
+  /* ====== Layout setiap UKM (selang-seling kiri–kanan) ====== */
+  .ukm-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 60px;
+    position: relative;
+  }
+ 
+ 
+  .ukm-item:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+ 
+  /* 🌞 MODE LIGHT — Warna pastel lembut */
+  .ukm-item {
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .ukm-item:nth-child(4n+1) {
+    background-color: #fff6f6; /* pastel pink muda */
+  }
+
+  .ukm-item:nth-child(4n+2) {
+    background-color: #f6fff8; /* pastel hijau mint muda */
+  }
+
+  .ukm-item:nth-child(4n+3) {
+    background-color: #f6faff; /* pastel biru lembut */
+  }
+
+  .ukm-item:nth-child(4n+4) {
+    background-color: #fffaf6; /* pastel krem / peach lembut */
+  }
+
+  /* 🌙 DARK MODE — warna lebih hidup dan estetik */
+  @media (prefers-color-scheme: dark) {
+    body {
+      background-color: #121212;
+      color: #eee;
+    }
+
+    .ukm-item {
+      color: #f5f5f5;
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background 0.4s ease, transform 0.3s ease;
+    }
+
+    .ukm-item:nth-child(4n+1) {
+      background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b); /* ungu ke peach */
+    }
+
+    .ukm-item:nth-child(4n+2) {
+      background: linear-gradient(135deg, #283c86, #45a247); /* biru ke hijau zamrud */
+    }
+
+    .ukm-item:nth-child(4n+3) {
+      background: linear-gradient(135deg, #42275a, #734b6d); /* ungu gelap elegan */
+    }
+
+    .ukm-item:nth-child(4n+4) {
+      background: linear-gradient(135deg, #16222a, #3a6073); /* biru ke cyan gelap */
+    }
+
+    .ukm-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+    }
+
+    .ukm-info h3,
+    .ukm-info h4,
+    .ukm-info p {
+      color: #fefefe;
+    }
+  }
+
+  /* ==========================================================
+   💬 IKON INSTAGRAM DI KARTU UKM
+   ========================================================== */
+  .ukm-card .ig-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 1.6em;
+    color: #d62976; /* warna khas Instagram */
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  .ukm-card .ig-link:hover {
+    color: #ff80b5; /* warna lebih terang pas dihover */
+    transform: scale(1.2);
+  }
+
+  /* Mode gelap – biar tetap kontras */
+  body.dark-mode .ukm-card .ig-link {
+    color: #ff9ecb;
+  }
+
+  body.dark-mode .ukm-card .ig-link:hover {
+    color: #ffbde0;
+  }
+
+  .ig-icon {
+    font-size: 1.8em;
+    color: #d62976; /* warna khas Instagram */
+    transition: transform 0.3s ease, color 0.3s ease;
+    text-decoration: none;
+    margin-top: 8px;
+    display: inline-block;
+  }
+
+  .ig-icon:hover {
+    color: #ff80b5;
+    transform: scale(1.2);
+  }
+
+  /* Dark mode */
+  body.dark-mode .ig-icon {
+    color: #ff9ecb;
+  }
+
+  body.dark-mode .ig-icon:hover {
+    color: #ffd6eb;
+  }
+
+  /* ==========================================================
+     Carousel Container
+  ========================================================== */
+  .carousel {
+    position: relative;
+    width: 50%;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+  }
+ 
+ 
+  /* Galeri gambar */
+  .ukm-gallery {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+  }
+ 
+ 
+  .ukm-gallery img {
+    width: 100%;
+    flex-shrink: 0;
+    object-fit: cover;
+    height: 280px;
+    border-radius: 16px;
+  }
+ 
+ 
+  /* ==========================================================
+     Tombol Navigasi Transparan (Glass Effect)
+  ========================================================== */
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(6px);
+    border: none;
+    color: #a51c3d;
+    font-size: 1.8em;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+  }
+ 
+ 
+  .carousel-btn:hover {
+    background: rgba(255, 255, 255, 0.6);
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
+  }
+ 
+ 
+  .carousel-btn.prev { left: 12px; }
+  .carousel-btn.next { right: 12px; }
+ 
+ 
+  /* ==========================================================
+     Dot Indicator
+  ========================================================== */
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+  }
+ 
+ 
+  .carousel-dots button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.6);
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+ 
+ 
+  .carousel-dots button.active {
+    background: #a51c3d;
+  }
+ 
+ 
+  /* ==========================================================
+     Deskripsi / Info UKM
+  ========================================================== */
+  .ukm-info {
+    flex: 1;
+    padding: 10px 20px;
+  }
+ 
+ 
+  .ukm-info h3 {
+    margin-bottom: 8px;
+    color: #a51c3d;
+    font-size: 1.3em;
+  }
+ 
+ 
+  .ukm-info p {
+    color: #444;
+    line-height: 1.6;
+  }
+ 
+ 
+  /* ==========================================================
+     Pemisah antar UKM
+  ========================================================== */
+  .ukm-item:not(:last-child) {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 40px;
+  }
+ 
+ 
+  /* ==========================================================
+     RESPONSIVE DESIGN
+  ========================================================== */
+  @media (max-width: 768px) {
+    .ukm-item {
+      flex-direction: column !important;
+      text-align: center;
+    }
+ 
+ 
+    .carousel {
+      width: 100%;
+    }
+ 
+ 
+    .ukm-gallery img {
+      height: 220px;
+    }
+ 
+ 
+    .carousel-btn {
+      font-size: 1.4em;
+      padding: 5px 10px;
+    }
+  }
+ 
+ 
+ 
+ 
+  /* ==========================================================
+     CONTACT PAGE
+  ========================================================== */
+    body {
+    background: linear-gradient(135deg, #ffe6e6 0%, #fff7f3 100%);
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+  }
+  
+    .content {
+    max-width: 600px;
+    margin: 100px auto 60px; /* jarak besar di layar desktop */
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .content h1 {
+    text-align: center;
+    color: #a51c3d;
+  }
+
+  .content p {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  /* Form kontak */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    font-family: inherit;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    border-color: #004aad;
+    outline: none;
+  }
+
+  /* Tombol */
+  .cta {
+    background-color: #ad0000;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.3s ease;
+  }
+
+  .cta:hover {
+    background-color: #003580;
+  }
+
+/* ===========================================================
+   FORM MESSAGE STYLING
+   =========================================================== */
+.message {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  display: none;
+}
+
+.message.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+
+/* ==========================================================
+   PENDAFTARAN UKM PAGE
+   ========================================================== */
+
+body {
+  background: linear-gradient(135deg, #ffe6e6 0%, #fff7f3 100%);
+  font-family: 'Poppins', Arial, sans-serif;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================
+   CARD CONTAINER (SELARAS CONTACT + LAYOUT LAMA)
+========================================================== */
+.container {
+  max-width: 800px;
+  margin: 100px auto 60px;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================
+   JUDUL
+========================================================== */
+.container h2 {
+  text-align: center;
+  color: #a51c3d;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================
+   FORM
+========================================================== */
+.container form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #004aad;
+  outline: none;
+}
+
+/* ==========================================================
+   BUTTON
+========================================================== */
+button {
+  margin-top: 10px;
+  padding: 12px;
+  background-color: #ad0000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #003580;
+}
+
+/* ==========================================================
+   PESAN STATUS 
+========================================================== */
+.pesan {
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.pesan.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.pesan.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+ 
+  /* ========== SUBSCRIBE SECTION ========== */
+.subscribe-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #b8e4ff, #e3d0ff);
+}
+
+
+.subscribe-container {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 30px 40px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  max-width: 900px;
+  width: 100%;
+}
+
+
+.subscribe-image {
+  width: 180px;
+  height: auto;
+}
+
+
+.subscribe-text {
+  flex: 1;
+}
+
+
+.subscribe-text h2 {
+  font-size: 1.8em;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+
+.subscribe-text p {
+  color: #555;
+  margin-bottom: 16px;
+  font-size: 0.95em;
+}
+
+
+.subscribe-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+
+.subscribe-form input {
+  flex: 1;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 0.95em;
+}
+
+
+.subscribe-form button {
+  background: #8b5cf6;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+
+.subscribe-form button:hover {
+  background: #7c3aed;
+}
+
+
+/* Responsif */
+@media (max-width: 768px) {
+  .subscribe-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .subscribe-image {
+    width: 140px;
+  }
+  .subscribe-form {
+    flex-direction: column;
+  }
+  .subscribe-form button {
+    width: 100%;
+  }
+}
+
+/* ===========================================================
+   ANIMASI & EFEK INTERAKTIF HOME PAGE (Versi Aman)
+   =========================================================== */
+
+/* Default visible agar grid selalu tampil walau JS error */
+.feature-box, .testimoni-card, .subscribe-container {
+  opacity: 1;
+  transform: none;
+  transition: all 1s ease;
+}
+
+/* Setelah scroll aktif → animasi halus */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(100px);
+}
+
+.reveal-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tombol Hero Glow */
+.hero .btn {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 rgba(165, 28, 61, 0);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.hero .btn:hover {
+  box-shadow: 0 0 20px rgba(165, 28, 61, 0.8);
+  transform: scale(1.05);
+}
+
+/* Efek Klik Why Join */
+.feature-box.active {
+  border: 2px solid #b11f40;
+  box-shadow: 0 10px 25px rgba(177, 31, 64, 0.3);
+  background: linear-gradient(145deg, #fff0f3, #ffe6ec);
+  transform: scale(1.03);
+  transition: all 0.4s ease;
+}
+
+
+/* ===========================================================
+   PERBAIKAN WARNA WHY JOIN
+   =========================================================== */
+
+   .why-join-section {
+    background: linear-gradient(180deg, #ffe6eb 0%, #fff0f3 50%, #ffffff 100%);
+    padding: 100px 8%;
+    text-align: center;
+    border-top: 3px solid #b11f40;
+    border-bottom: 3px solid #b11f40;
+  }
+  
+  .why-join-section h2 {
+    color: #b11f40;
+    font-weight: 700;
+    margin-bottom: 40px;
+    font-size: 2rem;
+  }
+  
+  /* GRID WHY JOIN */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    justify-content: center;
+  }
+  
+  .feature-box {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 30px 20px;
+    transition: all 0.3s ease;
+  }
+  
+  .feature-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 20px rgba(177, 31, 64, 0.25);
+  }
+
+  /* ==========================================================
+   🌙 DARK MODE – TAMPILAN CERAH UNTUK GRID WHY JOIN
+========================================================== */
+body.dark-mode .why-join,
+body.dark-mode .why-join-section {
+  background: linear-gradient(180deg, #2b1a2b 0%, #1e1e2f 100%);
+}
+
+body.dark-mode .feature-box {
+  background: linear-gradient(145deg, #3c2b3f, #31263a);
+  color: #f5f5f5;
+  box-shadow: 0 4px 15px rgba(255, 192, 203, 0.2);
+  border: 1px solid rgba(255, 192, 203, 0.3);
+  transition: all 0.3s ease;
+}
+
+body.dark-mode .feature-box:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(145deg, #4a3455, #3b294a);
+  box-shadow: 0 6px 20px rgba(255, 150, 200, 0.4);
+}
+
+body.dark-mode .feature-box h3 {
+  color: #ff80bf; /* pink lembut */
+}
+
+body.dark-mode .feature-box p {
+  color: #e5e5e5;
+}
+
+/* icon tetap jelas */
+body.dark-mode .feature-box .icon {
+  filter: drop-shadow(0 0 6px rgba(255, 192, 203, 0.4));
+}
+
+  
+/* BAGIAN TESTIMONI */
+.testimoni-section {
+  background: linear-gradient(180deg, #e9f4ff 0%, #ffffff 100%);
+  padding: 100px 8%;
+  text-align: center;
+}
+
+.testimoni-section h2 {
+  color: #1e4fa0; /* biru tua */
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+/* GRID TESTIMONI */
+.testimoni-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.testimoni-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.testimoni-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px rgba(30, 79, 160, 0.25);
+}
+
+.testimoni-card p {
+  color: #333;
+  font-style: italic;
+}
+
+.testimoni-card h4 {
+  margin-top: 15px;
+  color: #1e4fa0;
+  font-weight: 600;
+}
+
+/* ==========================================================
+   🌙 DARK MODE - TESTIMONI SECTION (WARNA CERAH ELEGAN)
+   ========================================================== */
+   body.dark-mode .testimoni-section {
+    background: linear-gradient(180deg, #241b2f 0%, #2c1e3a 100%);
+    color: #f8f8f8;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+  
+  /* Header */
+  body.dark-mode .testimoni-header h4 {
+    color: #ff9ecb;
+    letter-spacing: 1px;
+  }
+  body.dark-mode .testimoni-header h2 {
+    color: #ffffff;
+  }
+  
+  /* Kotak testimoni */
+  body.dark-mode .testimoni-card {
+    background: linear-gradient(145deg, #3a2d4f, #2c243d);
+    border: 1px solid rgba(255, 192, 203, 0.3);
+    box-shadow: 0 8px 25px rgba(255, 160, 200, 0.15);
+    border-radius: 15px;
+    color: #f5f5f5;
+    transition: all 0.4s ease;
+  }
+  
+  /* Efek hover elegan */
+  body.dark-mode .testimoni-card:hover {
+    background: linear-gradient(145deg, #4a3860, #34294a);
+    box-shadow: 0 10px 30px rgba(255, 170, 210, 0.3);
+    transform: translateY(-6px);
+  }
+  
+  /* Teks di dalam kartu */
+  body.dark-mode .testimoni-card .quote {
+    color: #f0f0f0;
+  }
+  
+  body.dark-mode .profile h4 {
+    color: #ffb3da; /* nama warna pink lembut */
+    font-weight: 700;
+  }
+  
+  body.dark-mode .profile p {
+    color: #e0e0e0;
+  }
+  
+  /* Foto profil efek glow */
+  body.dark-mode .profile img {
+    border: 2px solid #ff9ecb;
+    box-shadow: 0 0 15px rgba(255, 150, 200, 0.5);
+    border-radius: 50%;
+  }
+  
+  /* Scrollbar */
+  body.dark-mode .testimoni-container::-webkit-scrollbar-thumb {
+    background: #ff8fc8;
+    border-radius: 6px;
+  }
+  body.dark-mode .testimoni-container::-webkit-scrollbar-track {
+    background: #2c243d;
+  }
+  
+/* ==========================================================
+   🌙 DARK MODE - AJAKAN BERGABUNG (UNGU CERAH PASTEL)
+   ========================================================== */
+   body.dark-mode .subscribe-section {
+    background: linear-gradient(135deg, #d6c1ff 0%, #c3b0ff 40%, #b799ff 100%);
+    color: #222;
+    transition: all 0.4s ease;
+  }
+  
+  /* Card transparan lembut di atas gradasi ungu */
+  body.dark-mode .subscribe-container {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(140, 80, 200, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  
+  /* Judul dan teks tetap cerah */
+  body.dark-mode .subscribe-text h2 {
+    color: #3a0070; /* ungu tua elegan */
+    font-weight: 700;
+  }
+  
+  body.dark-mode .subscribe-text p {
+    color: #333;
+  }
+  
+  /* Input form */
+  body.dark-mode .subscribe-form input {
+    background: white;
+    color: #333;
+    border: 1px solid #ccc;
+  }
+  
+  body.dark-mode .subscribe-form input::placeholder {
+    color: #777;
+  }
+  
+  /* Tombol dengan warna ungu muda */
+  body.dark-mode .subscribe-form button {
+    background: linear-gradient(135deg, #a855f7, #d946ef);
+    color: #fff;
+    border: none;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+    transition: all 0.3s ease;
+  }
+  
+  body.dark-mode .subscribe-form button:hover {
+    background: linear-gradient(135deg, #9333ea, #c026d3);
+    box-shadow: 0 0 16px rgba(192, 38, 211, 0.5);
+    transform: scale(1.05);
+  }
+  
+  /* Gambar tetap jelas dan punya glow lembut */
+  body.dark-mode .subscribe-image {
+    filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.4));
+    border-radius: 12px;
+  }
+  
+/* ===========================================================
+   🌙 GLOBAL DARK MODE STYLING
+   =========================================================== */
+.dark-mode {
+  background-color: #121212;
+  color: #e5e5e5;
+}
+
+/* Navbar */
+.dark-mode .navbar {
+  background-color: #1f1f1f;
+}
+.dark-mode .navbar a {
+  color: #e5e5e5;
+}
+.dark-mode .navbar a.active::after {
+  background: #ff79c6;
+}
+
+/* Judul halaman */
+.dark-mode .page-header {
+  background-color: #1a1a1a;
+  color: #f5f5f5;
+}
+
+body.dark-mode {
+  background: #121212;
+  color: #f5f5f5;
+}
+
+/* Navbar sudah oke, tapi tambahkan efek untuk link */
+body.dark-mode .navbar {
+  background: #1e1e1e;
+  border-bottom: 1px solid #333;
+}
+
+body.dark-mode .navbar a {
+  color: #e0e0e0;
+}
+body.dark-mode .navbar a.active {
+  color: #90caf9;
+}
+
+/* Hero Section */
+body.dark-mode .hero {
+  background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+}
+body.dark-mode .hero-text h1,
+body.dark-mode .hero-text p {
+  color: #f5f5f5;
+}
+
+/* Why Join Section */
+body.dark-mode .why-join {
+  background: #1e1e1e;
+}
+body.dark-mode .feature-box {
+  background: #2b2b2b;
+  color: #e0e0e0;
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
+}
+
+/* Testimoni Section */
+body.dark-mode .testimoni-section {
+  background: #181818;
+}
+body.dark-mode .testimoni-card {
+  background: #242424;
+  color: #f5f5f5;
+  box-shadow: 0 3px 12px rgba(255,255,255,0.1);
+}
+
+/* Subscribe Section */
+body.dark-mode .subscribe-section {
+  background: #202020;
+}
+body.dark-mode .subscribe-text h2,
+body.dark-mode .subscribe-text p {
+  color: #e0e0e0;
+}
+
+/* About Page */
+body.dark-mode .about {
+  background: #1a1a1a;
+  color: #f5f5f5;
+}
+body.dark-mode .about-container {
+  background: #242424;
+}
+
+/* UKM List, About, dan Contact */
+.dark-mode .ukm-category,
+.dark-mode .content {
+  background-color: #1e1e1e;
+  color: #e5e5e5;
+}
+.dark-mode .ukm-info h3 {
+  color: #ff79c6;
+}
+.dark-mode .ukm-item {
+  border-color: #333;
+}
+
+/* Tombol & elemen */
+.dark-mode .cta {
+  background-color: #ff79c6;
+}
+.dark-mode .cta:hover {
+  background-color: #e85b9c;
+}
+
+/* Form */
+.dark-mode input,
+.dark-mode textarea {
+  background-color: #2a2a2a;
+  color: #e5e5e5;
+  border: 1px solid #444;
+}
+
+/* Tombol toggle */
+.dark-toggle {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.4em;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: transform 0.3s;
+}
+.dark-toggle:hover {
+  transform: rotate(20deg);
+}
+
+/* ==========================================================
+   🎨 HEADER - Daftar Unit Kegiatan Mahasiswa UNESA (versi baru)
+   ========================================================== */
+.page-header {
+  text-align: center;
+  padding: 80px 10%;
+  background: linear-gradient(135deg, #a51c3d, #f1ae42, #f7d788);
+
+  color: #fff;
+  border-bottom: 5px solid #b11f40;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.page-header h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.25);
+}
+
+.page-header p {
+  font-size: 1.1em;
+  color: #f5f5f5;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+}
+
+/* 🌙 DARK MODE untuk header baru */
+body.dark-mode .page-header {
+  background: linear-gradient(135deg, #2b1a2b, #3a1f1f, #1e1e2f);
+  color: #ff79c6;
+  border-bottom: 5px solid #ff79c6;
+  box-shadow: 0 4px 12px rgba(255,255,255,0.1);
+}
+
+body.dark-mode .page-header p {
+  color: #ddd;
+}
+
+
+/* 🌙 DARK MODE HEADER – versi abu-abu terang */
+body.dark-mode .page-header {
+  background: linear-gradient(135deg, #dcdcdc, #e6e6e6, #f0f0f0); /* abu-abu terang */
+  color: #2b2b2b; /* teks gelap biar kontras */
+  border-bottom: 5px solid #b0b0b0; /* abu-abu medium */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .page-header p {
+  color: #444; /* abu-abu gelap untuk paragraf */
+}
+
+
+/* ==========================================================
+   🎨 DESAIN MODERN UNTUK HALAMAN UKM LIST
+   (Foto tetap seperti semula — tidak berubah ukuran)
+========================================================== */
+
+/* ====== Background & Border Accent Tiap Kategori ====== */
+#olahraga {
+  background: linear-gradient(135deg, #fff4f4, #ffeaea);
+  border-left: 8px solid #c62828;
+}
+
+#beladiri {
+  background: linear-gradient(135deg, #f3f8ff, #e1edff);
+  border-left: 8px solid #1565c0;
+}
+
+#kerohanian {
+  background: linear-gradient(135deg, #fdf7e3, #fff2cc);
+  border-left: 8px solid #f9a825;
+}
+
+#peminatan {
+  background: linear-gradient(135deg, #f3fff6, #e0f7e9);
+  border-left: 8px solid #2e7d32;
+}
+
+/* ====== Judul Kategori ====== */
+.ukm-category h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  color: #222;
+  padding-left: 15px;
+  border-left: 6px solid currentColor;
+}
+
+#olahraga h2 { color: #c62828; }
+#beladiri h2 { color: #1565c0; }
+#kerohanian h2 { color: #f9a825; }
+#peminatan h2 { color: #2e7d32; }
+
+/* ==========================================================
+   💎 Layout Card Modern — foto tetap ukuran aslinya
+========================================================== */
+.ukm-item {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 60px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ukm-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ====== Carousel Gambar (tidak ubah ukuran dari versi awal) ====== */
+.carousel {
+  position: relative;
+  width: 50%;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+.ukm-gallery {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.ukm-gallery img {
+  width: 100%;
+  flex-shrink: 0;
+  object-fit: cover;
+  height: 280px; /* ✅ sama seperti CSS awal kamu */
+  border-radius: 16px; /* ✅ tetap seperti sebelumnya */
+  transition: filter 0.4s ease;
+}
+
+.ukm-gallery img:hover {
+  filter: brightness(105%);
+}
+
+/* ====== Info Deskripsi ====== */
+.ukm-info {
+  flex: 1;
+  padding: 30px;
+}
+
+.ukm-info h3 {
+  font-size: 1.5em;
+  color: #b11f40;
+  margin-bottom: 10px;
+}
+
+.ukm-info p {
+  line-height: 1.6;
+  color: #444;
+  text-align: justify;
+}
+
+/* ====== Subjudul (Kegiatan & Kontak) — tidak justify ====== */
+.ukm-info h4 {
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-size: 1.1em;
+  border-left: 4px solid #b11f40;
+  padding-left: 8px;
+  color: #222;
+  text-align: left; /* tetap rata kiri */
+}
+
+/* Paragraf di bawah h4 tetap rata kiri */
+.ukm-info h4 + p {
+  text-align: left;
+}
+
+/* Tombol Instagram */
+.ukm-info a.contact-link {
+  display: inline-block;
+  margin-top: 12px;
+  background: #b11f40;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 0.9em;
+  transition: background 0.3s ease;
+}
+
+.ukm-info a.contact-link:hover {
+  background: #d6336c;
+}
+
+/* ==========================================================
+   🌙 DARK MODE UKM LIST
+========================================================== */
+body.dark-mode #olahraga {
+  background: linear-gradient(135deg, #2a1a1a, #1a0f0f);
+  border-left: 8px solid #ef5350;
+}
+body.dark-mode #beladiri {
+  background: linear-gradient(135deg, #141a2f, #0d1220);
+  border-left: 8px solid #42a5f5;
+}
+body.dark-mode #kerohanian {
+  background: linear-gradient(135deg, #2a240f, #1c180a);
+  border-left: 8px solid #fbc02d;
+}
+body.dark-mode #peminatan {
+  background: linear-gradient(135deg, #0f2a1b, #09170f);
+  border-left: 8px solid #66bb6a;
+}
+
+body.dark-mode .ukm-item {
+  background: rgba(40, 40, 40, 0.9);
+  box-shadow: 0 6px 16px rgba(255,255,255,0.05);
+}
+
+body.dark-mode .ukm-info h3 {
+  color: #ff79c6;
+}
+body.dark-mode .ukm-info p {
+  color: #ddd;
+}
+body.dark-mode .ukm-info h4 {
+  border-left-color: #ff79c6;
+  color: #fff;
+}
+body.dark-mode .ukm-info a.contact-link {
+  background: #ff79c6;
+}
+body.dark-mode .ukm-info a.contact-link:hover {
+  background: #e85b9c;
+}
+
+/* ==========================================================
+   ✨ ANIMASI GRID UKM LIST (fade + slide)
+   ========================================================== */
+
+/* Elemen awal sebelum tampil */
+.ukm-item {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+
+/* Saat muncul di viewport */
+.ukm-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tambahan efek stagger (urutan muncul satu per satu) */
+.ukm-category .ukm-item:nth-child(1) { transition-delay: 0.1s; }
+.ukm-category .ukm-item:nth-child(2) { transition-delay: 0.2s; }
+.ukm-category .ukm-item:nth-child(3) { transition-delay: 0.3s; }
+.ukm-category .ukm-item:nth-child(4) { transition-delay: 0.4s; }
+.ukm-category .ukm-item:nth-child(5) { transition-delay: 0.5s; }
+
+/* Tambahkan sedikit efek hover supaya interaktif */
+.ukm-item:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================
+   FOOTER DESIGN
+========================================================== */
+.site-footer {
+  background: linear-gradient(180deg, #f2f2f2, #e0e0e0); /* abu-abu lembut */
+  color: #333;
+  padding: 60px 10% 20px;
+  border-top: 4px solid #a51c3d;
+  margin-top: 60px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.footer-about h3 {
+  font-size: 1.8em;
+  color: #a51c3d;
+  margin-bottom: 10px;
+}
+
+.footer-about h3 span {
+  color: #f5a8b8;
+}
+
+.footer-about p {
+  color: #555;
+  line-height: 1.6;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  color: #a51c3d;
+  margin-bottom: 15px;
+  font-size: 1.2em;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 8px;
+}
+
+.footer-links ul li a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: #a51c3d;
+}
+
+.footer-contact p {
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.footer-contact a {
+  color: #a51c3d;
+  text-decoration: none;
+}
+
+.footer-social a img {
+  width: 28px;
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+}
+
+.footer-social a img:hover {
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid #ccc;
+  padding-top: 15px;
+  font-size: 0.9em;
+  color: #555;
+}
+
+/* Footer versi abu-abu elegan untuk dark mode */
+body.dark-mode .site-footer {
+  background: linear-gradient(180deg, #bfbfbf, #d9d9d9); /* abu sedang → muda */
+  color: #1c1c1c; /* teks agak gelap agar tetap terbaca */
+  border-top: 4px solid #ff79c6; /* aksen pink tetap */
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2); /* biar naik sedikit dari bawah */
+}
+
+/* Link dan teks tambahan */
+body.dark-mode .footer-links a,
+body.dark-mode .footer-contact a {
+  color: #a51c3d;
+  font-weight: 500;
+}
+
+body.dark-mode .footer-bottom {
+  border-top: 1px solid #aaa;
+  color: #333;
+}
+
+/* ==========================================================
+   🌙 DARK MODE - HOME PAGE (ELEGANT VERSION)
+========================================================== */
+
+/* --- Body & Background umum --- */
+body.dark-mode {
+  background: linear-gradient(180deg, #1f1f24, #2a2a2e);
+  color: #eaeaea;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* --- Navbar --- */
+body.dark-mode .navbar {
+  background: linear-gradient(90deg, #2a2a2e, #3a2a32);
+  border-bottom: 1px solid #444;
+}
+body.dark-mode .logo {
+  color: #ff79c6;
+}
+body.dark-mode .navbar ul li a {
+  color: #f0f0f0;
+}
+body.dark-mode .navbar ul li a:hover::after,
+body.dark-mode .navbar ul li a.active::after {
+  background: #ff79c6;
+}
+
+/* --- HERO SECTION --- */
+body.dark-mode .hero {
+  background: url('gambar/UKMCENTER.jpg') no-repeat center center !important;
+  background-size: cover !important;
+  background-attachment: fixed;
+  position: relative;
+}
+body.dark-mode .overlay {
+  background: rgba(0, 0, 0, 0.3) !important;
+}
+body.dark-mode .hero-text h1,
+body.dark-mode .hero-text p {
+  color: #ffffff;
+}
+body.dark-mode .btn {
+  background-color: #ff79c6;
+  color: #fff;
+}
+body.dark-mode .btn:hover {
+  background-color: #e85b9c;
+}
+
+/* --- WHY JOIN UKM --- */
+body.dark-mode .why-join {
+  background: linear-gradient(180deg, #2b2b2f, #1f1f24);
+}
+body.dark-mode .section-title {
+  color: #ff79c6;
+}
+body.dark-mode .feature-box {
+  background: #2f2f33;
+  color: #e5e5e5;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
+}
+body.dark-mode .feature-box h3 {
+  color: #ff79c6;
+}
+
+/* --- TESTIMONI SECTION --- */
+body.dark-mode .testimoni-section {
+  background: linear-gradient(180deg, #25252a, #2a2a2f);
+}
+body.dark-mode .testimoni-header h4 {
+  color: #ff79c6;
+}
+body.dark-mode .testimoni-header h2 {
+  color: #f5f5f5;
+}
+body.dark-mode .testimoni-card {
+  background: #2f2f33;
+  color: #ddd;
+  box-shadow: 0 3px 12px rgba(255,255,255,0.05);
+}
+body.dark-mode .testimoni-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(255,255,255,0.1);
+}
+
+/* --- SUBSCRIBE SECTION --- */
+body.dark-mode .subscribe-section {
+  background: linear-gradient(135deg, #3a3a44, #2a2a30);
+}
+body.dark-mode .subscribe-text h2 {
+  color: #ff79c6;
+}
+body.dark-mode .subscribe-text p {
+  color: #d5d5d5;
+}
+body.dark-mode .subscribe-container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ==========================================================
+   🌤️ LIGHT MODE FOOTER - ABU LEMBUT PROFESIONAL
+   ========================================================== */
+   .site-footer {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f3f3f3, #d9d9d9);
+    color: #222;
+    padding: 60px 10% 25px;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  /* Watermark logo */
+  .footer-overlay {
+    background: url("gambar/unesa-logo.png") no-repeat center center;
+    background-size: 230px;
+    opacity: 0.06;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  
+  /* Isi footer */
+  .footer-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  
+  /* Logo dan teks */
+  .footer-about img.footer-logo {
+    width: 90px;
+    margin-bottom: 15px;
+  }
+  .footer-about h3 {
+    font-size: 1.6em;
+    margin-bottom: 10px;
+    color: #004aad;
+  }
+  .footer-about span {
+    color: #a51c3d;
+  }
+  .footer-about p {
+    color: #444;
+    line-height: 1.6;
+    max-width: 350px;
+  }
+  
+  /* Navigasi */
+  .footer-links h4 {
+    color: #004aad;
+    margin-bottom: 15px;
+  }
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+  }
+  .footer-links ul li {
+    margin-bottom: 8px;
+  }
+  .footer-links ul li a {
+    text-decoration: none;
+    color: #333;
+    transition: color 0.3s ease;
+  }
+  .footer-links ul li a:hover {
+    color: #004aad;
+  }
+  
+  /* Garis bawah */
+  .footer-bottom {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    margin-top: 40px;
+    padding-top: 15px;
+    font-size: 0.9em;
+    color: #333;
+  }
+
+  /* ==========================================================
+   🌙 DARK MODE FOOTER - FIX KONTRAS TULISAN + HUBUNGI KAMI
+   ========================================================== */
+body.dark-mode .site-footer {
+  background: linear-gradient(135deg, #1a1e3b, #2d2355);
+  color: #ffffff; /* teks putih bersih */
+  transition: background 0.5s ease, color 0.3s ease;
+}
+
+/* Logo watermark lebih lembut */
+body.dark-mode .footer-overlay {
+  opacity: 0.07;
+  filter: brightness(0) invert(1);
+  background-size: 220px;
+}
+
+/* Teks utama (judul & paragraf) */
+body.dark-mode .footer-about h3 {
+  color: #ffffff;
+}
+body.dark-mode .footer-about span {
+  color: #ff9ecb; /* aksen pink lembut */
+}
+body.dark-mode .footer-about p {
+  color: #f2f2f2; /* teks paragraf jadi putih terang */
+}
+
+/* Navigasi */
+body.dark-mode .footer-links h4 {
+  color: #d4b3ff; /* ungu muda lembut */
+}
+body.dark-mode .footer-links ul li a {
+  color: #ffffff; /* link jadi putih murni */
+}
+body.dark-mode .footer-links ul li a:hover {
+  color: #ffb3da; /* efek hover pink lembut */
+}
+
+/* Garis bawah */
+body.dark-mode .footer-bottom {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff; /* teks bawah juga putih */
+}
+
+/* ==========================================================
+   🌙 HUBUNGI KAMI - PERBAIKAN KONTRAS
+   ========================================================== */
+body.dark-mode .footer-contact h4 {
+  color: #d4b3ff; /* judul ungu lembut */
+}
+
+body.dark-mode .footer-contact p {
+  color: #ffffff; /* teks jelas dan terang */
+}
+
+body.dark-mode .footer-contact a {
+  color: #ffb3da; /* link email / telp jadi pink lembut */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+body.dark-mode .footer-contact a:hover {
+  color: #ffd6eb; /* efek hover lebih terang */
+  text-decoration: underline;
+}
+
+/* ==========================================================
+   🌙 DARK MODE - CONTACT FORM (KOTAK LUAR + DALAM BERWARNA)
+   ========================================================== */
+
+/* Kotak luar form */
+body.dark-mode .contact-section {
+  background: linear-gradient(135deg, #20264d, #342b63); /* warna luar */
+  padding: 60px 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+  margin: 50px auto;
+  max-width: 700px;
+}
+
+/* Judul dan teks di dalam form */
+body.dark-mode .contact-section h2,
+body.dark-mode .contact-section p {
+  color: #ffffff;
+}
+
+/* Kotak form bagian dalam */
+body.dark-mode .contact-form {
+  background: linear-gradient(135deg, #1a1e3b, #2d2355);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+/* Input dan textarea */
+body.dark-mode .contact-form input,
+body.dark-mode .contact-form textarea {
+  background: linear-gradient(135deg, #2a2e5a, #3c3670);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 12px 15px;
+  transition: all 0.3s ease;
+}
+
+body.dark-mode .contact-form input::placeholder,
+body.dark-mode .contact-form textarea::placeholder {
+  color: #cfcfff;
+}
+
+/* Saat fokus */
+body.dark-mode .contact-form input:focus,
+body.dark-mode .contact-form textarea:focus {
+  background: linear-gradient(135deg, #3d3a85, #5e4bbf);
+  border-color: #b388ff;
+  box-shadow: 0 0 10px rgba(180, 136, 255, 0.4);
+  outline: none;
+}
+
+/* Tombol kirim */
+body.dark-mode .contact-form button {
+  background: linear-gradient(135deg, #7b61ff, #a855f7);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+body.dark-mode .contact-form button:hover {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  transform: scale(1.05);
+}
+
+/* Pesan sukses/error */
+body.dark-mode #formMessage {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+  
+/* ===== THEME ===== */
+:root{
+    --nav-red: linear-gradient(135deg, #a51c3d, #c73b5c);
+    --white: #ffffff;
+    --text-dark: #222;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin:0;
+    padding-top:85px;
+    font-family:'Segoe UI', sans-serif;
+    background:#f4f4f4;
+}
+
+
+/* ==========================================================
+   VARIABLE WARNA - JANTUNG DARK MODE
+========================================================== */
+:root {
+    /* Mode Terang (Default) */
+    --primary-maroon: #a51c3d;
+    --primary-pink: #ffd1dc;
+    --bg-body: #ffffff;
+    --bg-section: #f9f9f9;
+    --bg-card: #ffffff;
+    --text-dark: #333333;
+    --text-muted: #555555;
+    --border: #cccccc;
+}
+
+[data-theme="dark"] {
+    /* Mode Gelap (Navy & Deep Blue) */
+    --primary-maroon: #0a192f;  /* Navbar jadi Navy */
+    --primary-pink: #64ffda;   /* Aksen jadi Cyan */
+    --bg-body: #020c1b;        /* Background jadi Gelap */
+    --bg-section: #0f172a;     /* Section jadi Navy Gelap */
+    --bg-card: #112240;        /* Card jadi Navy Terang */
+    --text-dark: #e6f1ff;      /* Teks jadi Putih Biru */
+    --text-muted: #8892b0;     /* Teks deskripsi abu lembut */
+    --border: #233554;
+}
+
+/* ==========================================================
+   RESET & DASAR
+========================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+}
+
+/* ==========================================================
+   NAVBAR (Tetap Sesuai Layout Anda)
+========================================================== */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    z-index: 1000;
+    background-color: var(--primary-maroon);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.logo { font-size: 1.6em; font-weight: 700; color: white; letter-spacing: 1px; }
+.logo span { color: var(--primary-pink); }
+
+.navbar ul { list-style: none; display: flex; gap: 25px; }
+.navbar ul li a { text-decoration: none; color: white; font-weight: 500; transition: 0.3s; }
+.navbar ul li a::after {
+    content: ''; position: absolute; left: 0; bottom: -5px;
+    width: 0; height: 2px; background: var(--primary-pink); transition: width 0.3s;
+}
+.navbar ul li a:hover::after, .navbar ul li a.active::after { width: 100%; }
+
+/* ==========================================================
+   HERO & SECTION (Layout Tetap)
+========================================================== */
+.hero {
+    position: relative; display: flex; align-items: center; justify-content: flex-end;
+    height: 100vh; background: url('gambar/UKMCENTER.jpg') no-repeat center center;
+    background-size: cover; color: white; padding-right: 8%; overflow: hidden;
+}
+
+.why-join, .testimoni-section {
+    padding: 100px 10%;
+    background-color: var(--bg-section);
+    text-align: center;
+}
+
+.feature-box, .testimoni-card {
+    background: var(--bg-card);
+    border-radius: 15px;
+    padding: 40px 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+}
+
+.section-title, .feature-box h3, .testimoni-header h2 {
+    color: var(--text-dark);
+}
+
+.feature-box p, .quote, .profile .info p {
+    color: var(--text-muted);
+}
+
+/* ==========================================================
+   PROFILE & CONTACT FORM (Layout Sesuai Gambar)
+========================================================== */
+.container, .content {
+    max-width: 800px;
+    margin: 120px auto 60px;
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    color: var(--text-dark);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    font-family: inherit;
+}
+
+button, .cta, .btn {
+    background-color: #a51c3d; /* Tetap merah agar ikonik */
+    color: white; border: none; cursor: pointer; transition: 0.3s;
+}
+
+[data-theme="dark"] button, [data-theme="dark"] .cta {
+    background-color: #64ffda; /* Tombol jadi cyan saat dark agar terlihat */
+    color: #020c1b;
+}
+
+/* ==========================================================
+   UKM LIST (Selang-seling tetap aman)
+========================================================== */
+.ukm-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-dark);
+}
+
+/* Responsif tetap dijaga */
+@media (max-width: 768px) {
+    .navbar { flex-direction: column; align-items: flex-start; }
+    .navbar ul { flex-direction: column; width: 100%; margin-top: 10px; }
+}
